@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ระบบบันทึกออเดอร์ (Mini App)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Prompt', sans-serif; background-color: #f3f4f6; }
+        .app-container { max-width: 480px; margin: 0 auto; background: white; min-height: 100vh; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        .input-field { width: 100%; padding: 12px; border: 1px solid #e5e7eb; border-radius: 8px; margin-top: 4px; outline: none; transition: border 0.3s; }
+        .input-field:focus { border-color: #0d9488; ring: 2px; }
+        /* ซ่อนลูกศรในช่องใส่ตัวเลข */
+        input[type=number]::-webkit-inner-spin-button, input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+    </style>
+</head>
+<body>
+
+<div class="app-container relative">
+    <div class="bg-teal-600 text-white p-4 shadow-md sticky top-0 z-10 flex justify-between items-center">
+        <div>
+            <h1 class="font-bold text-lg"><i class="fas fa-store mr-2"></i>บันทึกออเดอร์ใหม่</h1>
+            <p class="text-xs text-teal-100">ระบบหลังบ้านอัตโนมัติ</p>
+        </div>
+    </div>
+
+    <form id="orderForm" class="p-5 space-y-4 pb-24">
+        
+        <div>
+            <label class="text-sm font-semibold text-gray-700">ชื่อลูกค้า <span class="text-red-500">*</span></label>
+            <input type="text" name="customerName" required placeholder="เช่น คุณสมหญิง" class="input-field bg-gray-50">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="text-sm font-semibold text-gray-700">สินค้า <span class="text-red-500">*</span></label>
+                <input type="text" name="productName" required placeholder="ชื่อสินค้า" class="input-field bg-gray-50">
+            </div>
+            <div>
+                <label class="text-sm font-semibold text-gray-700">หมวดหมู่</label>
+                <select name="category" class="input-field bg-gray-50">
+                    <option value="เสื้อ">เสื้อ</option>
+                    <option value="กางเกง">กางเกง</option>
+                    <option value="ชุดเดรส">ชุดเดรส</option>
+                    <option value="อื่นๆ">อื่นๆ</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="text-sm font-semibold text-gray-700">ต้นทุน (บาท) <span class="text-red-500">*</span></label>
+                <input type="number" name="cost" required placeholder="0" class="input-field bg-gray-50 text-red-600 font-bold">
+            </div>
+            <div>
+                <label class="text-sm font-semibold text-gray-700">ราคาขาย (บาท) <span class="text-red-500">*</span></label>
+                <input type="number" name="price" required placeholder="0" class="input-field bg-gray-50 text-green-600 font-bold">
+            </div>
+        </div>
+
+        <div>
+            <label class="text-sm font-semibold text-gray-700">ช่องทางการขาย <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-2 gap-2 mt-2">
+                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-teal-50">
+                    <input type="radio" name="channel" value="Facebook" checked class="text-teal-600 w-4 h-4 mr-2"> 
+                    <i class="fab fa-facebook text-blue-600 mr-2"></i> Facebook
+                </label>
+                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-teal-50">
+                    <input type="radio" name="channel" value="TikTok" class="text-teal-600 w-4 h-4 mr-2"> 
+                    <i class="fab fa-tiktok text-black mr-2"></i> TikTok
+                </label>
+                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-teal-50">
+                    <input type="radio" name="channel" value="Instagram" class="text-teal-600 w-4 h-4 mr-2"> 
+                    <i class="fab fa-instagram text-pink-600 mr-2"></i> Instagram
+                </label>
+                <label class="flex items-center p-3 border rounded-lg cursor-pointer hover:bg-teal-50">
+                    <input type="radio" name="channel" value="Shopee" class="text-teal-600 w-4 h-4 mr-2"> 
+                    <i class="fas fa-shopping-bag text-orange-500 mr-2"></i> Shopee
+                </label>
+            </div>
+        </div>
+
+        <div>
+            <label class="text-sm font-semibold text-gray-700">สถานะ</label>
+            <select name="status" class="input-field bg-gray-50">
+                <option value="รอโอนเงิน">⏳ รอโอนเงิน</option>
+                <option value="เตรียมจัดส่ง">📦 เตรียมจัดส่ง</option>
+                <option value="จัดส่งแล้ว">✅ จัดส่งแล้ว</option>
+            </select>
+        </div>
+
+        <div class="fixed bottom-0 left-0 right-0 p-4 bg-white border-t" style="max-width: 480px; margin: 0 auto;">
+            <button type="submit" id="submitBtn" class="w-full bg-teal-600 hover:bg-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all flex justify-center items-center">
+                <i class="fas fa-save mr-2"></i> บันทึกข้อมูลเข้าระบบ
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    const scriptURL = 'https://script.google.com/macros/s/AKfycbxQWw_oZ0EX9Gl3LeGSsdwX1nXURtgH6WqvE2IdKV6w1zsFA2y739Vbup2s966t6YkolA/exec'; // <--- แก้ไขตรงนี้ !!!
+
+    const form = document.getElementById('orderForm');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', e => {
+        e.preventDefault();
+        
+        // เปลี่ยนปุ่มเป็นสถานะกำลังโหลด
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> กำลังส่งข้อมูล...';
+        submitBtn.classList.replace('bg-teal-600', 'bg-gray-400');
+        submitBtn.disabled = true;
+
+        // ดึงข้อมูลจากฟอร์ม
+        let requestBody = new FormData(form);
+
+        // ยิงข้อมูลไปที่ Google Sheets
+        fetch(scriptURL, { method: 'POST', body: requestBody, mode: 'no-cors' })
+            .then(() => {
+                alert("✅ บันทึกออเดอร์สำเร็จ! ข้อมูลเข้า Google Sheets แล้ว");
+                form.reset(); // ล้างฟอร์ม
+                // คืนค่าปุ่มกลับมาเหมือนเดิม
+                submitBtn.innerHTML = '<i class="fas fa-save mr-2"></i> บันทึกข้อมูลเข้าระบบ';
+                submitBtn.classList.replace('bg-gray-400', 'bg-teal-600');
+                submitBtn.disabled = false;
+            })
+            .catch(error => {
+                alert("❌ เกิดข้อผิดพลาด กรุณาลองใหม่");
+                submitBtn.innerHTML = '<i class="fas fa-save mr-2"></i> บันทึกข้อมูลเข้าระบบ';
+                submitBtn.classList.replace('bg-gray-400', 'bg-teal-600');
+                submitBtn.disabled = false;
+            });
+    });
+</script>
+
+</body>
+</html>
